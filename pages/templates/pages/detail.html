@@ -1,0 +1,19 @@
+{% extends 'pages/base.html' %}
+
+{% block title %}{{ book.title }}{% endblock %}
+
+{% block content %}
+    <div class="row">
+        <div class="col-12">
+            <h1>{{ book.title }}</h1>
+            <p><strong>Автор:</strong> {{ book.author }}</p>
+            <p><strong>Цена:</strong> {{ book.price }} ₽</p>
+            <p><strong>Дата добавления:</strong> {{ book.created_at }}</p>
+            <hr>
+            <h4>Описание</h4>
+            <p>{{ book.description|linebreaks }}</p>
+            <hr>
+            <a href="{% url 'home' %}" class="btn btn-secondary">← Назад к списку</a>
+        </div>
+    </div>
+{% endblock %}

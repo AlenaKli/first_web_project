@@ -3,6 +3,7 @@
 {% block title %}Главная страница{% endblock %}
 
 {% block content %}
+    <!-- Блок "Герой" (приветствие) -->
     <div class="row">
         <div class="col-12 text-center">
             <h1 class="display-4">{{ welcome_text }}</h1>
@@ -11,6 +12,7 @@
         </div>
     </div>
 
+    <!-- Список книг (динамические карточки) -->
     <h2 class="text-center my-4">Наши книги</h2>
     <div class="row row-cols-1 row-cols-md-3 g-4">
         {% for book in books %}
@@ -22,7 +24,8 @@
                     <p class="card-text"><strong>Автор:</strong> {{ book.author }}</p>
                     <p class="card-text">{{ book.description|truncatewords:20 }}</p>
                     <p class="card-text"><strong>Цена:</strong> {{ book.price }} ₽</p>
-                    <a href="#" class="btn btn-outline-primary">Подробнее</a>
+                    <!-- Ссылка на детальную страницу (главное изменение!) -->
+                    <a href="{% url 'book_detail' book.pk %}" class="btn btn-outline-primary">Подробнее</a>
                 </div>
             </div>
         </div>
