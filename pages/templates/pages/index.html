@@ -1,0 +1,50 @@
+{% extends 'pages/base.html' %}
+
+{% block title %}Главная страница{% endblock %}
+
+{% block content %}
+    <div class="row">
+        <div class="col-12 text-center">
+            <h1 class="display-4">{{ welcome_text }}</h1>
+            <p class="lead">Найди новую книгу для чтения или отдай свою – и получи другую.</p>
+            <a href="#" class="btn btn-primary btn-lg">Начать обмен</a>
+        </div>
+    </div>
+
+    <h2 class="text-center my-4">Популярные книги</h2>
+    <div class="row row-cols-1 row-cols-md-3 g-4">
+        <!-- Карточка 1 -->
+        <div class="col">
+            <div class="card h-100">
+                <img src="https://placehold.co/300x200/6c757d/ffffff?text=Книга+1" class="card-img-top" alt="...">
+                <div class="card-body">
+                    <h5 class="card-title">Мастер и Маргарита</h5>
+                    <p class="card-text">Мистический роман Михаила Булгакова.</p>
+                    <a href="#" class="btn btn-outline-primary">Подробнее</a>
+                </div>
+            </div>
+        </div>
+        <!-- Карточка 2 -->
+        <div class="col">
+            <div class="card h-100">
+                <img src="https://placehold.co/300x200/6c757d/ffffff?text=Книга+2" class="card-img-top" alt="...">
+                <div class="card-body">
+                    <h5 class="card-title">1984</h5>
+                    <p class="card-text">Антиутопия Джорджа Оруэлла.</p>
+                    <a href="#" class="btn btn-outline-primary">Подробнее</a>
+                </div>
+            </div>
+        </div>
+        <!-- Карточка 3 -->
+        <div class="col">
+            <div class="card h-100">
+                <img src="https://placehold.co/300x200/6c757d/ffffff?text=Книга+3" class="card-img-top" alt="...">
+                <div class="card-body">
+                    <h5 class="card-title">Преступление и наказание</h5>
+                    <p class="card-text">Психологический роман Достоевского.</p>
+                    <a href="#" class="btn btn-outline-primary">Подробнее</a>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
