@@ -81,3 +81,10 @@ STATIC_URL = 'static/'
 
 # --- ПЕРВИЧНЫЙ КЛЮЧ ---
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+# Перенаправление после входа/выхода
+LOGIN_URL = '/accounts/login/'          # куда перенаправлять анонимов
+LOGIN_REDIRECT_URL = '/'                # куда попасть после входа
+LOGOUT_REDIRECT_URL = '/'               # куда попасть после выхода
+# Медиа-файлы (пользовательские загрузки)
+MEDIA_URL = '/media/'
+MEDIA_ROOT = BASE_DIR / 'media'

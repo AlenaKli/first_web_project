@@ -18,13 +18,32 @@
                 </button>
                 <div class="collapse navbar-collapse" id="navbarNav">
                     <ul class="navbar-nav ms-auto">
-                        <li class="nav-item"><a class="nav-link" href="{% url 'home' %}">Главная</a></li>
-                        <li class="nav-item"><a class="nav-link" href="{% url 'about' %}">О нас</a></li>
-                        <li class="nav-item"><a class="nav-link" href="#">Войти</a></li>
-                        <li class="nav-item">
-    <a class="nav-link" href="{% url 'contact' %}">Контакты</a>
-</li>
-                    </ul>
+    <li class="nav-item">
+        <a class="nav-link" href="{% url 'home' %}">Главная</a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link" href="{% url 'about' %}">О нас</a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link" href="{% url 'contact' %}">Контакты</a>
+    </li>
+
+    {% if user.is_authenticated %}
+        <li class="nav-item">
+            <span class="navbar-text me-2">Привет, {{ user.username }}</span>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" href="{% url 'logout' %}">Выйти</a>
+        </li>
+    {% else %}
+        <li class="nav-item">
+            <a class="nav-link" href="{% url 'login' %}">Войти</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" href="{% url 'register' %}">Регистрация</a>
+        </li>
+    {% endif %}
+</ul>
                 </div>
             </div>
         </nav>

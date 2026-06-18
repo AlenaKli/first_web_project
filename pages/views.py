@@ -1,6 +1,10 @@
 from django.shortcuts import render, get_object_or_404, redirect
-from .models import Book
-from .forms import FeedbackForm, BookForm   # добавили BookForm
+from django.contrib.auth.decorators import login_required
+from django.contrib.auth.forms import UserCreationForm
+from django.urls import reverse_lazy
+from django.views.generic import CreateView
+from .models import Book, Tag
+from .forms import FeedbackForm, BookForm
 
 def index(request):
     books = Book.objects.all()
@@ -33,14 +37,16 @@ def contact(request):
         form = FeedbackForm()
     return render(request, 'pages/contact.html', {'form': form})
 
-# --- НОВЫЕ ФУНКЦИИ ДЛЯ CRUD ---
-
+@login_required
 def book_create(request):
     if request.method == 'POST':
-        form = BookForm(request.POST)
+        form = BookForm(request.POST, request.FILES)
         if form.is_valid():
-            book = form.save()  # сохраняем в БД
-            return redirect('book_detail', pk=book.pk)  # переходим на страницу новой книги
+            book = form.save(commit=False)
+            book.author = request.user
+            book.save()
+            form.save_m2m()   # сохраняем теги
+            return redirect('book_detail', pk=book.pk)
     else:
         form = BookForm()
     return render(request, 'pages/book_form.html', {
@@ -48,16 +54,28 @@ def book_create(request):
         'title': 'Добавление новой книги',
     })
 
+@login_required
 def book_update(request, pk):
     book = get_object_or_404(Book, pk=pk)
     if request.method == 'POST':
-        form = BookForm(request.POST, instance=book)  # важно: instance!
+        form = BookForm(request.POST, request.FILES, instance=book)
         if form.is_valid():
             form.save()
             return redirect('book_detail', pk=book.pk)
     else:
-        form = BookForm(instance=book)  # заполняем форму данными из объекта
+        form = BookForm(instance=book)
     return render(request, 'pages/book_form.html', {
         'form': form,
         'title': 'Редактирование книги',
     })
+
+class RegisterView(CreateView):
+    template_name = 'registration/register.html'
+    form_class = UserCreationForm
+    success_url = reverse_lazy('login')
+
+def tag_books(request, tag_slug):
+    tag = get_object_or_404(Tag, name=tag_slug)
+    books = tag.books.all()
+    context = {'books': books, 'tag': tag}
+    return render(request, 'pages/tag_books.html', context)

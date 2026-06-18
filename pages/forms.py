@@ -16,21 +16,13 @@ class FeedbackForm(forms.Form):
         widget=forms.Textarea(attrs={'class': 'form-control', 'rows': 5})
     )
 
-# Новая ModelForm для книги
 class BookForm(forms.ModelForm):
     class Meta:
         model = Book
-        fields = ['title', 'author', 'description', 'price']
-        # Не включаем 'created_at' — она заполняется автоматически
+        fields = ['title', 'description', 'price', 'image']   # добавили image
         widgets = {
             'title': forms.TextInput(attrs={'class': 'form-control'}),
-            'author': forms.TextInput(attrs={'class': 'form-control'}),
             'description': forms.Textarea(attrs={'class': 'form-control', 'rows': 3}),
             'price': forms.NumberInput(attrs={'class': 'form-control'}),
-        }
-        labels = {
-            'title': 'Название книги',
-            'author': 'Автор',
-            'description': 'Описание',
-            'price': 'Цена (₽)',
+            'image': forms.ClearableFileInput(attrs={'class': 'form-control'}),
         }
