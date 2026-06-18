@@ -3,31 +3,62 @@
 {% block title %}{{ book.title }}{% endblock %}
 
 {% block content %}
-    <div class="row">
-        <div class="col-12">
-            {% if book.image %}
-                <img src="{{ book.image.url }}" class="img-fluid mb-3" alt="{{ book.title }}">
-            {% else %}
-                <img src="https://placehold.co/600x400/6c757d/ffffff?text=Нет+обложки" class="img-fluid mb-3" alt="Нет обложки">
-            {% endif %}
-            <h1>{{ book.title }}</h1>
-            <p><strong>Автор:</strong> {{ book.author }}</p>
-            <p><strong>Цена:</strong> {{ book.price }} ₽</p>
-            <p><strong>Дата добавления:</strong> {{ book.created_at }}</p>
+<div class="row">
+    <div class="col-12">
+        {% if book.image %}
+            <img src="{{ book.image.url }}" class="img-fluid mb-3" alt="{{ book.title }}">
+        {% else %}
+            <img src="https://placehold.co/600x400/6c757d/ffffff?text=Нет+обложки" class="img-fluid mb-3" alt="Нет обложки">
+        {% endif %}
+
+        <h1>{{ book.title }}</h1>
+        <p><strong>Автор:</strong> {{ book.author }}</p>
+        <p><strong>Цена:</strong> {{ book.price }} ₽</p>
+        <p><strong>Дата добавления:</strong> {{ book.created_at }}</p>
+        <hr>
+        <h4>Описание</h4>
+        <p>{{ book.description|linebreaks }}</p>
+        <hr>
+
+        {% if book.tags.all %}
+            <p><strong>Теги:</strong>
+                {% for tag in book.tags.all %}
+                    <a href="{% url 'tag_books' tag.name %}" class="badge bg-secondary text-decoration-none">{{ tag.name }}</a>
+                {% endfor %}
+            </p>
             <hr>
-            <h4>Описание</h4>
-            <p>{{ book.description|linebreaks }}</p>
-            <hr>
-            {% if book.tags.all %}
-                <p><strong>Теги:</strong>
-                    {% for tag in book.tags.all %}
-                        <a href="{% url 'tag_books' tag.name %}" class="badge bg-secondary text-decoration-none">{{ tag.name }}</a>
-                    {% endfor %}
-                </p>
-                <hr>
-            {% endif %}
-            <a href="{% url 'home' %}" class="btn btn-secondary">← Назад к списку</a>
-            <a href="{% url 'book_update' book.pk %}" class="btn btn-warning">Редактировать</a>
-        </div>
+        {% endif %}
+
+        <!-- Комментарии -->
+        <h3>Комментарии ({{ comments|length }})</h3>
+        {% for comment in comments %}
+            <div class="card mb-2">
+                <div class="card-body">
+                    <strong>{{ comment.author }}</strong> <small class="text-muted">{{ comment.created_at }}</small>
+                    <p class="mb-0">{{ comment.text }}</p>
+                </div>
+            </div>
+        {% empty %}
+            <p>Пока нет комментариев. Будьте первым!</p>
+        {% endfor %}
+
+        <hr>
+
+        <!-- Форма добавления комментария -->
+        {% if user.is_authenticated %}
+            <h4>Добавить комментарий</h4>
+            <form action="{% url 'add_comment' book.pk %}" method="post">
+                {% csrf_token %}
+                {{ comment_form.as_p }}
+                <button type="submit" class="btn btn-primary">Отправить</button>
+            </form>
+        {% else %}
+            <p><a href="{% url 'login' %}?next={{ request.path }}">Войдите</a>, чтобы оставить комментарий.</p>
+        {% endif %}
+
+        <hr>
+        <a href="{% url 'home' %}" class="btn btn-secondary">← Назад к списку</a>
+        <a href="{% url 'book_update' book.pk %}" class="btn btn-warning">Редактировать</a>
     </div>
+</div>
 {% endblock %}

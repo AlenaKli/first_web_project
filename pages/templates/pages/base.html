@@ -8,7 +8,6 @@
 </head>
 <body>
 
-    <!-- Шапка (Navbar) -->
     <header>
         <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
             <div class="container">
@@ -18,47 +17,54 @@
                 </button>
                 <div class="collapse navbar-collapse" id="navbarNav">
                     <ul class="navbar-nav ms-auto">
-    <li class="nav-item">
-        <a class="nav-link" href="{% url 'home' %}">Главная</a>
-    </li>
-    <li class="nav-item">
-        <a class="nav-link" href="{% url 'about' %}">О нас</a>
-    </li>
-    <li class="nav-item">
-        <a class="nav-link" href="{% url 'contact' %}">Контакты</a>
-    </li>
-
-    {% if user.is_authenticated %}
-        <li class="nav-item">
-            <span class="navbar-text me-2">Привет, {{ user.username }}</span>
-        </li>
-        <li class="nav-item">
-            <a class="nav-link" href="{% url 'logout' %}">Выйти</a>
-        </li>
-    {% else %}
-        <li class="nav-item">
-            <a class="nav-link" href="{% url 'login' %}">Войти</a>
-        </li>
-        <li class="nav-item">
-            <a class="nav-link" href="{% url 'register' %}">Регистрация</a>
-        </li>
-    {% endif %}
-</ul>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'home' %}">Главная</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'about' %}">О нас</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'contact' %}">Контакты</a>
+                        </li>
+                        {% if user.is_authenticated %}
+                            <li class="nav-item">
+                                <span class="navbar-text me-2">Привет, {{ user.username }}</span>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="{% url 'logout' %}">Выйти</a>
+                            </li>
+                        {% else %}
+                            <li class="nav-item">
+                                <a class="nav-link" href="{% url 'login' %}">Войти</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="{% url 'register' %}">Регистрация</a>
+                            </li>
+                        {% endif %}
+                    </ul>
                 </div>
             </div>
         </nav>
     </header>
 
-    <!-- Основной контент -->
     <main>
         <div class="container my-4">
+            <!-- Сообщения -->
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                {% endfor %}
+            {% endif %}
+
+            <!-- Основной контент -->
             {% block content %}
-            <!-- Сюда будет подставляться уникальное содержимое страниц -->
             {% endblock %}
         </div>
     </main>
 
-    <!-- Подвал -->
     <footer class="bg-dark text-white py-4 mt-5">
         <div class="container text-center">
             <p class="mb-0">&copy; 2026 BookExchange. Все права защищены.</p>
